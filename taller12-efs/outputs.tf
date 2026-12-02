@@ -19,3 +19,4 @@ output "zonas_disponibilidad" {
   value       = aws_instance.mi_instancia_efs[*].availability_zone
 }
 */
+

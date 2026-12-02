@@ -73,3 +73,34 @@ resource "aws_vpc_security_group_ingress_rule" "entrada_efs-14" {
 #  No se requiere reglas de salida
 
 
+# Creamos el sistema de archivos EFS
+resource "aws_efs_file_system" "efs-taller12-14" {
+  creation_token = "mi-efs-taller12-14"
+
+  tags = {
+    Name = "mi-efs-taller14"
+  }
+}
+
+# Creamos el punto de montaje (Mount Target) en una subred de tu VPC
+resource "aws_efs_mount_target" "mount-target-efs-14" {
+  file_system_id  = aws_efs_file_system.efs-taller12-14.id
+  subnet_id       = "subnet-02851ef213fc9fa22" # Pon aquí el ID de tu subred en us-east-1d
+  security_groups = [aws_security_group.mi-sg-efs-14.id]
+}
+
+# Creamos las instancias EC2 usando tus variables
+resource "aws_instance" "instancias-efs-14" {
+  count                  = var.cantidad_instancias
+  ami                    = var.ami_id
+  instance_type          = var.tipo_instancia
+  key_name               = var.nombre_llave
+  subnet_id              = "subnet-02851ef213fc9fa22" # Usa la misma subred que el mount target
+  vpc_security_group_ids = [aws_security_group.mi-sg-efs-instancias-14.id]
+
+  tags = {
+    Name = "instancia-efs-mb-${count.index + 1}"
+  }
+
+  depends_on = [aws_efs_mount_target.mount-target-efs-14]
+}
