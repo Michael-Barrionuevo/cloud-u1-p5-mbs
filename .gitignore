@@ -1,2 +1,9 @@
-.terraform/
-.terraform.lock.hcl
+# Archivos de Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Archivos de respaldo
+*.backup
